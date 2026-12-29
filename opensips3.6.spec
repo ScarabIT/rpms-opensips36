@@ -45,14 +45,23 @@
 %endif
 
 %global EXCLUDE_MODULES %{!?_with_auth_jwt:auth_jwt} %{!?_with_cachedb_cassandra:cachedb_cassandra} %{!?_with_cachedb_couchbase:cachedb_couchbase} %{!?_with_cachedb_dynamodb:cachedb_dynamodb} %{!?_with_event_sqs:event_sqs} %{!?_with_cachedb_mongodb:cachedb_mongodb} %{!?_with_cachedb_redis:cachedb_redis} %{!?_with_db_oracle:db_oracle} %{!?_with_osp:osp} %{!?_with_sngtc:sngtc} %{!?_with_aaa_diameter:aaa_diameter aka_av_diameter} %{?_without_db_perlvdb:db_perlvdb} %{?_without_snmpstats:snmpstats} %{!?_with_wolfssl:tls_wolfssl} launch_darkly http2d rtp.io
+	
+%global majorname opensips
+%global majorversion 3.6
+
+	
+%define conflict_with_other_streams() %{expand:\	
+Provides: %{majorname}%{?1:-%{1}}-any\	
+Conflicts: %{majorname}%{?1:-%{1}}-any\	
+}
 
 Summary:  Very fast and configurable SIP server
-Name:     opensips
-Version:  3.6.11
+Name:     %{majorname}%{majorversion}
+Version:  %{majorversion}.11
 Release:  1%{?dist}
 License:  GPLv2+
 Group:    System Environment/Daemons
-Source0:  http://download.opensips.org/%{version}/%{name}-%{version}.tar.gz
+Source0:  http://download.opensips.org/%{version}/opensips-%{version}.tar.gz
 URL:      https://opensips.org
 
 BuildRequires:  expat-devel
@@ -123,7 +132,9 @@ Requires(post): chkconfig
 Requires(preun):chkconfig
 Requires(preun):initscripts
 %endif
-BuildRoot:  %{_tmppath}/%{name}-%{version}-%{release}-root-%(%{__id_u} -n)
+BuildRoot:  %{_tmppath}/opensips-%{version}-%{release}-root-%(%{__id_u} -n)
+
+%conflict_with_other_streams
 
 %description
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -996,7 +1007,7 @@ This package provides the SIP to XMPP IM translator module for OpenSIPS.
 
 
 %prep
-%setup -q -n %{name}-%{version}
+%setup -q -n opensips-%{version}
 
 %build
 LOCALBASE=/usr NICER=0 CFLAGS="%{optflags}" LDFLAGS="%{?__global_ldflags}" \
@@ -1005,7 +1016,7 @@ LOCALBASE=/usr NICER=0 CFLAGS="%{optflags}" LDFLAGS="%{?__global_ldflags}" \
   exclude_modules="%EXCLUDE_MODULES" \
   cfg_target=%{_sysconfdir}/opensips/ \
   modules_prefix=%{buildroot}%{_prefix} \
-  modules_dir=%{_lib}/%{name}/modules
+  modules_dir=%{_lib}/opensips/modules
 
 %install
 %{__make} install %{!?_with_pcre2:PCRE_LIB=pcre} LIBDIR=%{_lib} \
@@ -1014,7 +1025,7 @@ LOCALBASE=/usr NICER=0 CFLAGS="%{optflags}" LDFLAGS="%{?__global_ldflags}" \
   cfg_prefix=%{buildroot} \
   cfg_target=%{_sysconfdir}/opensips/ \
   modules_prefix=%{buildroot}/%{_prefix} \
-  modules_dir=%{_lib}/%{name}/modules \
+  modules_dir=%{_lib}/opensips/modules \
   DBTEXTON=yes # fixed dbtext documentation installation
 
 # clean some things
@@ -1038,21 +1049,21 @@ mv %{buildroot}/%{_docdir}/opensips docdir
 
 %if 0%{?fedora} > 16 || 0%{?rhel} > 6
 # install systemd files
-install -D -m 0644 -p packaging/redhat_fedora/%{name}.service %{buildroot}%{_unitdir}/%{name}.service
-install -D -m 0644 -p packaging/redhat_fedora/%{name}.tmpfiles.conf %{buildroot}%{_sysconfdir}/tmpfiles.d/%{name}.conf
-mkdir -p %{buildroot}%{_localstatedir}/run/%{name}
+install -D -m 0644 -p packaging/redhat_fedora/opensips.service %{buildroot}%{_unitdir}/opensips.service
+install -D -m 0644 -p packaging/redhat_fedora/opensips.tmpfiles.conf %{buildroot}%{_sysconfdir}/tmpfiles.d/opensips.conf
+mkdir -p %{buildroot}%{_localstatedir}/run/opensips
 %else
 install -p -D -m 755 packaging/redhat_fedora/opensips.init %{buildroot}%{_initrddir}/opensips
 %endif
 
 #install sysconfig file
-install -D -p -m 644 packaging/redhat_fedora/%{name}.sysconfig %{buildroot}%{_sysconfdir}/sysconfig/%{name}
+install -D -p -m 644 packaging/redhat_fedora/opensips.sysconfig %{buildroot}%{_sysconfdir}/sysconfig/opensips
 
 %pre
-getent group %{name} >/dev/null || groupadd -r %{name}
-getent passwd %{name} >/dev/null || \
-useradd -r -g %{name} -d %{_localstatedir}/run/%{name} -s /sbin/nologin \
--c "OpenSIPS SIP Server" %{name} 2>/dev/null || :
+getent group opensips >/dev/null || groupadd -r opensips
+getent passwd opensips >/dev/null || \
+useradd -r -g opensips -d %{_localstatedir}/run/opensips -s /sbin/nologin \
+-c "OpenSIPS SIP Server" opensips 2>/dev/null || :
 
 %post
 %if 0%{?fedora} > 16 || 0%{?rhel} > 6
@@ -1061,20 +1072,20 @@ if [ $1 -eq 1 ] ; then
     /bin/systemctl daemon-reload >/dev/null 2>&1 || :
 fi
 %else
-/sbin/chkconfig --add %{name}
+/sbin/chkconfig --add opensips
 %endif
 
 %preun
 %if 0%{?fedora} > 16 || 0%{?rhel} > 6
 if [ $1 -eq 0 ] ; then
     # Package removal, not upgrade
-    /bin/systemctl --no-reload disable %{name}.service > /dev/null 2>&1 || :
-    /bin/systemctl stop %{name}.service > /dev/null 2>&1 || :
+    /bin/systemctl --no-reload disable opensips.service > /dev/null 2>&1 || :
+    /bin/systemctl stop opensips.service > /dev/null 2>&1 || :
 fi
 %else
 if [ $1 = 0 ]; then
-    /sbin/service %{name} stop > /dev/null 2>&1
-    /sbin/chkconfig --del %{name}
+    /sbin/service opensips stop > /dev/null 2>&1
+    /sbin/chkconfig --del opensips
 fi
 %endif
 
@@ -1082,27 +1093,27 @@ fi
 %{_sbindir}/opensips
 %{_sbindir}/osipsconfig
 
-%attr(750,%{name},%{name}) %dir %{_sysconfdir}/opensips
-%attr(750,%{name},%{name}) %dir %{_sysconfdir}/opensips/tls
-%attr(750,%{name},%{name}) %dir %{_sysconfdir}/opensips/tls/rootCA
-%attr(750,%{name},%{name}) %dir %{_sysconfdir}/opensips/tls/rootCA/certs
-%attr(750,%{name},%{name}) %dir %{_sysconfdir}/opensips/tls/rootCA/private
-%attr(750,%{name},%{name}) %dir %{_sysconfdir}/opensips/tls/user
+%attr(750,opensips,opensips) %dir %{_sysconfdir}/opensips
+%attr(750,opensips,opensips) %dir %{_sysconfdir}/opensips/tls
+%attr(750,opensips,opensips) %dir %{_sysconfdir}/opensips/tls/rootCA
+%attr(750,opensips,opensips) %dir %{_sysconfdir}/opensips/tls/rootCA/certs
+%attr(750,opensips,opensips) %dir %{_sysconfdir}/opensips/tls/rootCA/private
+%attr(750,opensips,opensips) %dir %{_sysconfdir}/opensips/tls/user
 %dir %{_libdir}/opensips/
 %dir %{_libdir}/opensips/modules/
 
 %if 0%{?fedora} > 16 || 0%{?rhel} > 6
-%{_unitdir}/%{name}.service
-%{_sysconfdir}/tmpfiles.d/%{name}.conf
-%dir %attr(0755, %{name}, %{name}) %{_localstatedir}/run/%{name}
+%{_unitdir}/opensips.service
+%{_sysconfdir}/tmpfiles.d/opensips.conf
+%dir %attr(0755, opensips, opensips) %{_localstatedir}/run/opensips
 %else
 %attr(755,root,root) %{_initrddir}/opensips
 %endif
 
 %config(noreplace) %{_sysconfdir}/opensips/dictionary.opensips
-%config(noreplace) %{_sysconfdir}/sysconfig/%{name}
-%attr(640,%{name},%{name}) %config(noreplace) %{_sysconfdir}/opensips/opensips.cfg
-%attr(640,%{name},%{name}) %config(noreplace) %{_sysconfdir}/opensips/scenario_callcenter.xml
+%config(noreplace) %{_sysconfdir}/sysconfig/opensips
+%attr(640,opensips,opensips) %config(noreplace) %{_sysconfdir}/opensips/opensips.cfg
+%attr(640,opensips,opensips) %config(noreplace) %{_sysconfdir}/opensips/scenario_callcenter.xml
 # these files are just an examples so no need to restrict access to them
 %config(noreplace) %{_sysconfdir}/opensips/tls/ca.conf
 %config(noreplace) %{_sysconfdir}/opensips/tls/request.conf
