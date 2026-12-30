@@ -51,14 +51,14 @@
 
 	
 %define conflict_with_other_streams() %{expand:\	
-Provides: %{majorname}%{?1:-%{1}}\	
-Conflicts: %{majorname}%{?1:-%{1}}\	
+Provides: %{majorname}%{?1:-%{1}}-any\	
+Conflicts: %{majorname}%{?1:-%{1}}-any\	
 }
 
 Summary:  Very fast and configurable SIP server
 Name:     %{majorname}%{majorversion}
 Version:  %{majorversion}.11
-Release:  2%{?dist}
+Release:  3%{?dist}
 License:  GPLv2+
 Group:    System Environment/Daemons
 Source0:  http://download.opensips.org/%{version}/opensips-%{version}.tar.gz
