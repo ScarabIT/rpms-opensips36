@@ -51,14 +51,14 @@
 
 	
 %define conflict_with_other_streams() %{expand:\	
-Provides: %{majorname}%{?1:-%{1}}-any\	
-Conflicts: %{majorname}%{?1:-%{1}}-any\	
+Provides: %{majorname}%{?1:-%{1}}\	
+Conflicts: %{majorname}%{?1:-%{1}}\	
 }
 
 Summary:  Very fast and configurable SIP server
 Name:     %{majorname}%{majorversion}
 Version:  %{majorversion}.11
-Release:  1%{?dist}
+Release:  2%{?dist}
 License:  GPLv2+
 Group:    System Environment/Daemons
 Source0:  http://download.opensips.org/%{version}/opensips-%{version}.tar.gz
@@ -160,6 +160,8 @@ Summary:  JSON Web Tokens authentication module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams auth-jwt-module
+
 %description  auth-jwt-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -184,6 +186,8 @@ Summary:  Authentication interfaces for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams auth-modules
+
 %description  auth-modules
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -199,6 +203,8 @@ Summary:  Berkeley Database module for OpenSIPS - helper program
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams berkeley-bin
+
 %description  berkeley-bin
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -213,6 +219,8 @@ Summary:  Berkeley Database module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams berkeley-module
+
 %description  berkeley-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -226,6 +234,8 @@ in files, no additional server is necessary
 Summary:  Berkeley database schema for OpenSIPS
 Group:    System Environment/Daemons
 
+%conflict_with_other_streams berkeley-dbschema
+
 %description  berkeley-dbschema
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -237,6 +247,8 @@ This package provides the Berkeley database schema files for OpenSIPS.
 Summary:  Carrierroute module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams carrierroute-module
 
 %description  carrierroute-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -253,6 +265,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires:  thrift-cpp-devel
 
+%conflict_with_other_streams cassandra-module
+
 %description  cassandra-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -267,6 +281,8 @@ Summary:  CGRateS connector for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams cgrates-module
+
 %description  cgrates-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -279,6 +295,8 @@ Summary:  Headers and body compression module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires: zlib-devel
+
+%conflict_with_other_streams compression-module
 
 %description  compression-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -295,6 +313,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires:  libcouchbase-devel
 
+%conflict_with_other_streams couchbase-module
+
 %description couchbase-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -310,6 +330,8 @@ Summary:  CPL module (CPL interpreter engine) for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams cpl-module
+
 %description  cpl-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -323,6 +345,8 @@ Summary:  HTTP database connectivity module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams dbhttp-module
+
 %description  dbhttp-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -334,6 +358,8 @@ This package provides the HTTP-based database driver for OpenSIPS
 Summary:  Generic string translation module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams dialplan-module
 
 %description  dialplan-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -351,6 +377,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires: freeDiameter-devel >= 1.4.0
 
+%conflict_with_other_streams diameter-module
+
 %description  diameter-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -363,6 +391,8 @@ This package provides a DIAMETER driver for the AAA API from OpenSIPS.
 Summary:  Emergency call module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams emergency-module
 
 %description  emergency-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -377,6 +407,8 @@ Emergency Number Association).
 Summary:  IP address-to-location looku (MaxMind GeoIP API) for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams geoip-module
 
 %description  geoip-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -396,6 +428,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires: libmicrohttpd-devel
 
+%conflict_with_other_streams http-modules
+
 %description  http-modules
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -408,6 +442,8 @@ OpenSIPS.
 Summary:  SIP Identity module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams identity-module
 
 %description  identity-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -423,6 +459,8 @@ Requires: %{name} = %{version}-%{release}
 Requires: libmnl
 BuildRequires:  libmnl-devel
 
+%conflict_with_other_streams ipsec-module
+
 %description  ipsec-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -435,6 +473,8 @@ Summary:  Jabber gateway module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams jabber-module
+
 %description  jabber-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -446,6 +486,8 @@ This package provides the SIP to Jabber translator module for OpenSIPS.
 Summary:  Support for JSON handling in OpenSIPS script
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams json-module
 
 %description  json-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -463,6 +505,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires: librdkafka-devel
 
+%conflict_with_other_streams kafka-module
+
 %description  kafka-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -477,6 +521,8 @@ OpenSIPS script in order to publish messages to Kafka brokers.
 Summary:  LDAP modules for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams ldap-modules
 
 %description  ldap-modules
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -497,6 +543,8 @@ BuildRequires: compat-lua-devel
 BuildRequires: lua-devel
 %endif
 
+%conflict_with_other_streams lua-module
+
 %description  lua-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -509,6 +557,8 @@ Summary:  Interface module to interact with a memcached server
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires:  libmemcached-devel
+
+%conflict_with_other_streams memcached-module
 
 %description  memcached-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -529,6 +579,8 @@ Requires: %{name} = %{version}-%{release}
 BuildRequires: mongo-c-driver-devel
 BuildRequires: cyrus-sasl-devel
 
+%conflict_with_other_streams mongodb-module
+
 %description  mongodb-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -542,6 +594,8 @@ MongoDB servers.
 Summary:  Implementation of the MSRP protocol
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams msrp-modules
 
 %description  msrp-modules
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -560,6 +614,8 @@ Requires: libmariadb.so.3()(64bit)
 Requires: mysql-libs
 %endif
 
+%conflict_with_other_streams mysql-module
+
 %description  mysql-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -570,6 +626,8 @@ This package provides the MySQL database driver for OpenSIPS.
 %package  mysql-dbschema
 Summary:  MySQL database schema for OpenSIPS
 Group:    System Environment/Daemons
+
+%conflict_with_other_streams mysql-dbschema
 
 %description  mysql-dbschema
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -584,6 +642,8 @@ Summary:  Oracle Storage Support for the OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires: oracle-instantclient-devel
+
+%conflict_with_other_streams oracle-module
 
 %description oracle-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -600,6 +660,8 @@ Summary:  OSP Support for the OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires:  OSPToolkit-devel
+
+%conflict_with_other_streams osp-module
 
 %description  osp-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -622,6 +684,8 @@ BuildRequires: perl(ExtUtils::Embed)
 Requires: %{name} = %{version}-%{release}
 Requires: perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 
+%conflict_with_other_streams perl-modules
+
 %description  perl-modules
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -636,6 +700,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 Requires: postgresql-libs
 
+%conflict_with_other_streams postgres-module
+
 %description  postgres-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -646,6 +712,8 @@ This package provides the PostgreSQL database driver for OpenSIPS.
 %package  postgres-dbschema
 Summary:  PostgreSQL database schema for OpenSIPS
 Group:    System Environment/Daemons
+
+%conflict_with_other_streams postgres-dbschema
 
 %description  postgres-dbschema
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -658,6 +726,8 @@ This package provides the PostgreSQL database schema files for OpenSIPS.
 Summary:  SIMPLE presence modules for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams presence-modules
 
 %description  presence-modules
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -674,6 +744,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 Requires: %{name}-http-modules
 
+%conflict_with_other_streams prometheus-module
+
 %description  prometheus-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -687,6 +759,8 @@ Summary:  Python scripting support
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams python-module
+
 %description  python-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -699,6 +773,8 @@ Summary:  Interface module to interact with a RabbitMQ server
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires: librabbitmq-devel
+
+%conflict_with_other_streams rabbitmq-modules
 
 %description  rabbitmq-modules
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -720,6 +796,8 @@ BuildRequires:  radcli-compat-devel
 BuildRequires:  radcli-devel
 %endif
 
+%conflict_with_other_streams radius-modules
+
 %description  radius-modules
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -733,6 +811,8 @@ Summary:  Interface module to interact with a Redis server
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires:  hiredis-devel
+
+%conflict_with_other_streams redis-module
 
 %description  redis-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -750,6 +830,8 @@ Summary:  PCRE regexp modules for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams regex-module
+
 %description  regex-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -765,6 +847,8 @@ Summary:  REST client module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams restclient-module
+
 %description  restclient-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -779,6 +863,8 @@ Requires: %{name} = %{version}-%{release}
 Requires: lksctp-tools
 BuildRequires: lksctp-tools-devel
 
+%conflict_with_other_streams sctp-module
+
 %description  sctp-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -792,6 +878,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires: libuuid-devel
 
+%conflict_with_other_streams siprec-module
+
 %description  siprec-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -804,6 +892,8 @@ This module provides the means to Record Calls using the SIPREC protocol.
 Summary:  Sangoma media transcoding interface for the OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams sngtc-module
 
 %description  sngtc-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -821,6 +911,8 @@ Requires: %{name} = %{version}-%{release}
 Requires: perl(:MODULE_COMPAT_%(eval "`%{__perl} -V:version`"; echo $version))
 BuildRequires: net-snmp-devel
 
+%conflict_with_other_streams snmpstats-module
+
 %description  snmpstats-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -836,6 +928,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 BuildRequires: sqlite-devel
 
+%conflict_with_other_streams sqlite-module
+
 %description  sqlite-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -846,6 +940,8 @@ This package provides the SQLite database driver for OpenSIPS.
 %package  sqlite-dbschema
 Summary:  SQLite database schema for OpenSIPS
 Group:    System Environment/Daemons
+
+%conflict_with_other_streams sqlite-dbschema
 
 %description  sqlite-dbschema
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -860,6 +956,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 Requires: openssl
 BuildRequires: openssl-devel
+
+%conflict_with_other_streams stir-shaken-module
 
 %description  stir-shaken-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -877,6 +975,8 @@ Requires: %{name}-tlsmgm-module
 Requires: openssl
 BuildRequires: openssl-devel
 
+%conflict_with_other_streams tls-openssl-module
+
 %description  tls-openssl-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -890,6 +990,8 @@ Summary:  TLS transport module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 Requires: %{name}-tlsmgm-module
+
+%conflict_with_other_streams tls-wolfssl-module
 
 %description  tls-wolfssl-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -908,6 +1010,8 @@ Requires: %{name}-tlsmgm-module
 Requires: (%{name}-tls-openssl-module or %{name}-tls-wolfssl-module)
 %endif
 
+%conflict_with_other_streams tls-module
+
 %description  tls-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -919,6 +1023,8 @@ This package provides the TLS support for OpenSIPS.
 Summary:  TLS management module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams tlsmgm-module
 
 %description  tlsmgm-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -932,6 +1038,8 @@ Summary:  unixODBC database connectivity module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 
+%conflict_with_other_streams unixodbc-module
+
 %description  unixodbc-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -943,6 +1051,8 @@ This package provides the unixODBC database driver for OpenSIPS.
 Summary:  UUID (Universally Unique Identifier) generator for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams uuid-module
 
 %description  uuid-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -957,6 +1067,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 Requires: %{name}-tlsmgm-module
 
+%conflict_with_other_streams wss-module
+
 %description  wss-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -968,6 +1080,8 @@ This package provides the WebSocket Secure (WSS) support for OpenSIPS.
 Summary:  Support for XML documents handling in OpenSIPS script
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams xml-module
 
 %description  xml-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
@@ -985,6 +1099,8 @@ Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
 Requires: %{name}-http-modules
 
+%conflict_with_other_streams xmlrpc-module
+
 %description  xmlrpc-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
 server. Written entirely in C, OpenSIPS can handle thousands calls
@@ -997,6 +1113,8 @@ Management Interface.
 Summary:  XMPP gateway module for OpenSIPS
 Group:    System Environment/Daemons
 Requires: %{name} = %{version}-%{release}
+
+%conflict_with_other_streams xmpp-module
 
 %description  xmpp-module
 OpenSIPS is a very fast and flexible SIP (RFC3261)
